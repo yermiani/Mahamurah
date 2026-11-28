@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="id" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#ee4d2d" />
+    <title>MahaMurah — Info Layanan Makan &amp; Pre-Order</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              spOrange: "#ee4d2d",
+              spOrangeDark: "#c93518",
+              spCoral: "#ff6633",
+              spSoft: "#fff5f1",
+              spInk: "#222222",
+              spMuted: "#666666",
+              spLine: "#eeeeee",
+            },
+            fontFamily: {
+              sans: ["Plus Jakarta Sans", "sans-serif"],
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      * {
+        -webkit-tap-highlight-color: transparent;
+      }
+      body {
+        background-color: #f2ece9;
+      }
+    </style>
+  </head>
+  <body
+    class="font-sans text-spInk antialiased flex justify-center min-h-screen"
+  >
+    <!-- FRAME MOBILE -->
+    <div
+      class="w-full max-w-[440px] bg-white min-h-screen shadow-2xl border-x border-orange-200/70 flex flex-col"
+    >
+      <!-- HEADER FULL WIDTH -->
+      <header
+        class="sticky top-0 z-30 w-full bg-gradient-to-r from-spOrangeDark via-spOrange to-spCoral text-white shadow-md"
+      >
+        <div class="w-full px-4 py-3 flex items-center justify-between gap-2">
+          <a
+            href="index.html"
+            class="text-base font-extrabold tracking-tight flex items-center gap-2 shrink-0"
+          >
+            <span
+              class="w-8 h-8 rounded-lg bg-white/15 border border-white/25 flex items-center justify-center text-amber-200"
+            >
+              <i data-lucide="shopping-bag" class="w-4 h-4 stroke-[2.4]"></i>
+            </span>
+            <span>Maha<span class="text-amber-200">Murah</span></span>
+          </a>
+
+          <div class="flex items-center gap-1.5 shrink-0">
+            <a
+              href="login.html"
+              class="px-3 py-1.5 rounded-md border border-white/80 text-white hover:bg-white/15 text-[11px] font-extrabold transition"
+              >Masuk</a
+            >
+            <a
+              href="login.html"
+              class="px-3 py-1.5 rounded-md bg-white text-spOrange hover:bg-orange-50 text-[11px] font-extrabold shadow-xs transition"
+              >Daftar</a
+            >
+          </div>
+        </div>
+      </header>
+
+      <main class="flex-1">
+        <!-- BANNER HERO -->
+        <section class="bg-spSoft px-4 py-5 border-b border-orange-100">
+          <div
+            class="rounded-2xl bg-gradient-to-br from-spOrange via-spCoral to-amber-500 text-white p-4 shadow-md relative overflow-hidden"
+          >
+            <div
+              class="w-32 h-32 rounded-full bg-white/15 blur-xl -top-10 -right-10 absolute pointer-events-none"
+            ></div>
+            <div class="relative z-10 space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span
+                  class="px-2.5 py-0.5 rounded bg-white text-spOrange text-[10px] font-extrabold uppercase tracking-wide"
+                  >Info Layanan MahaMurah</span
+                >
+                <span class="text-[10px] font-bold text-orange-100"
+                  >Ready &amp; PO Batch</span
+                >
+              </div>
+              <h1 class="text-lg font-extrabold leading-snug">
+                Makan Hangat &amp; Hemat Siap Diantar ke Lokasimu
+              </h1>
+              <p class="text-[11px] text-orange-50/95 leading-relaxed">
+                Informasi skema pemesanan makanan harian: Order Langsung (Ready)
+                maupun Pre-Order (PO) per sesi batch.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- INFORMASI LAYANAN MAHAMURAH (4 IKON SEJAJAR HORIZONTAL) -->
+        <section
+          id="keunggulan"
+          class="px-4 py-5 bg-neutral-50 border-b border-spLine space-y-3"
+        >
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-extrabold text-spInk">
+              Informasi Layanan MahaMurah
+            </h2>
+            <span class="text-[10px] font-bold text-spOrange"
+              >4 Fitur Utama</span
+            >
+          </div>
+
+          <div
+            class="bg-white rounded-2xl p-3.5 border border-spLine shadow-2xs grid grid-cols-4 gap-2 text-center"
+          >
+            <div class="flex flex-col items-center gap-1.5">
+              <div
+                class="w-11 h-11 rounded-xl bg-spSoft text-spOrange flex items-center justify-center"
+              >
+                <i data-lucide="zap" class="w-5 h-5"></i>
+              </div>
+              <span class="text-[10px] font-extrabold text-spInk leading-tight"
+                >Order<br />Ready</span
+              >
+            </div>
+
+            <div class="flex flex-col items-center gap-1.5">
+              <div
+                class="w-11 h-11 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center"
+              >
+                <i data-lucide="calendar-clock" class="w-5 h-5"></i>
+              </div>
+              <span class="text-[10px] font-extrabold text-spInk leading-tight"
+                >Pre-Order<br />Batch</span
+              >
+            </div>
+
+            <div class="flex flex-col items-center gap-1.5">
+              <div
+                class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center"
+              >
+                <i data-lucide="bike" class="w-5 h-5"></i>
+              </div>
+              <span class="text-[10px] font-extrabold text-spInk leading-tight"
+                >Antar &amp;<br />Pick-up</span
+              >
+            </div>
+
+            <div class="flex flex-col items-center gap-1.5">
+              <div
+                class="w-11 h-11 rounded-xl bg-rose-50 text-spOrangeDark flex items-center justify-center"
+              >
+                <i data-lucide="receipt" class="w-5 h-5"></i>
+              </div>
+              <span class="text-[10px] font-extrabold text-spInk leading-tight"
+                >Kode<br />Order</span
+              >
+            </div>
+          </div>
+        </section>
+
+        <!-- 6 FOTO MAKANAN SEJAJAR 3 BARIS (2 KOLOM x 3 BARIS) -->
+        <section id="galeri-menu" class="px-4 py-6 space-y-3.5">
+          <div class="flex items-end justify-between gap-2">
+            <div>
+              <span
+                class="text-[10px] font-extrabold uppercase tracking-wider text-spOrange"
+                >Galeri Hidangan</span
+              >
+              <h2 class="text-base font-extrabold text-spInk">
+                Pilihan Sajian MahaMurah
+              </h2>
+            </div>
+            <span
+              class="px-2 py-0.5 rounded-full bg-spSoft border border-orange-200/80 text-[10px] font-bold text-spOrange shrink-0"
+              >6 Menu Info</span
+            >
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <!-- 1 -->
+            <div
+              class="bg-white rounded-xl border border-spLine overflow-hidden shadow-2xs"
+            >
+              <div class="relative h-28 bg-orange-50 overflow-hidden">
+                <img
+                  src="https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=600&q=75"
+                  alt="Nasi Goreng Spesial"
+                  class="w-full h-full object-cover"
+                  loading="lazy"
+                />
+                <span
+                  class="absolute top-2 left-2 px-2 py-0.5 rounded bg-spOrange text-white text-[9px] font-extrabold"
+                  >READY</span
+                >
+              </div>
+              <div class="p-2.5">
+                <h3 class="text-xs font-extrabold text-spInk truncate">
+                  Nasi Goreng Spesial
+                </h3>
+                <p class="text-[10px] text-spMuted truncate mt-0.5">
+                  Porsi hemat • Stok harian
+                </p>
+              </div>
+            </div>
+
+            <!-- 2 -->
+            <div
+              class="bg-white rounded-xl border border-spLine overflow-hidden shadow-2xs"
+            >
+              <div class="relative h-28 bg-orange-50 overflow-hidden">
+                <img
+                  src="https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?auto=format&fit=crop&w=600&q=75"
+                  alt="Ayam Krispi Sambal"
+                  class="w-full h-full object-cover"
+                  loading="lazy"
+                />
+                <span
+                  class="absolute top-2 left-2 px-2 py-0.5 rounded bg-spOrange text-white text-[9px] font-extrabold"
+                  >READY</span
+                >
+              </div>
+              <div class="p-2.5">
+                <h3 class="text-xs font-extrabold text-spInk truncate">
+                  Ayam Krispi Sambal
+                </h3>
+                <p class="text-[10px] text-spMuted truncate mt-0.5">
+                  Crispy gurih • Siap saji
+                </p>
+              </div>
+            </div>
+
+            <!-- 3 -->
+            <div
+              class="bg-white rounded-xl border border-spLine overflow-hidden shadow-2xs"
+            >
+              <div class="relative h-28 bg-amber-50 overflow-hidden">
+                <img
+                  src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=600&q=75"
+                  alt="Rice Bowl Teriyaki"
+                  class="w-full h-full object-cover"
+                  loading="lazy"
+                />
+                <span
+                  class="absolute top-2 left-2 px-2 py-0.5 rounded bg-amber-500 text-white text-[9px] font-extrabold"
+                  >PO BATCH</span
+                >
+              </div>
+              <div class="p-2.5">
+                <h3 class="text-xs font-extrabold text-spInk truncate">
+                  Rice Bowl Teriyaki
+                </h3>
+                <p class="text-[10px] text-spMuted truncate mt-0.5">
+                  Pre-order per sesi waktu
+                </p>
+              </div>
+            </div>
+
+            <!-- 4 -->
+            <div
+              class="bg-white rounded-xl border border-spLine overflow-hidden shadow-2xs"
+            >
+              <div class="relative h-28 bg-orange-50 overflow-hidden">
+                <img
+                  src="https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=600&q=75"
+                  alt="Mie Kuah & Topping"
+                  class="w-full h-full object-cover"
+                  loading="lazy"
+                />
+                <span
+                  class="absolute top-2 left-2 px-2 py-0.5 rounded bg-spOrange text-white text-[9px] font-extrabold"
+                  >READY</span
+                >
+              </div>
+              <div class="p-2.5">
+                <h3 class="text-xs font-extrabold text-spInk truncate">
+                  Mie Hangat Topping
+                </h3>
+                <p class="text-[10px] text-spMuted truncate mt-0.5">
+                  Hangat &amp; mengenyangkan
+                </p>
+              </div>
+            </div>
+
+            <!-- 5 -->
+            <div
+              class="bg-white rounded-xl border border-spLine overflow-hidden shadow-2xs"
+            >
+              <div class="relative h-28 bg-amber-50 overflow-hidden">
+                <img
+                  src="https://images.unsplash.com/photo-1496116218417-1a781b1c416c?auto=format&fit=crop&w=600&q=75"
+                  alt="Dimsum & Cemilan PO"
+                  class="w-full h-full object-cover"
+                  loading="lazy"
+                />
+                <span
+                  class="absolute top-2 left-2 px-2 py-0.5 rounded bg-amber-500 text-white text-[9px] font-extrabold"
+                  >PO BATCH</span
+                >
+              </div>
+              <div class="p-2.5">
+                <h3 class="text-xs font-extrabold text-spInk truncate">
+                  Dimsum &amp; Cemilan
+                </h3>
+                <p class="text-[10px] text-spMuted truncate mt-0.5">
+                  Kuota slot batch sore
+                </p>
+              </div>
+            </div>
+
+            <!-- 6 -->
+            <div
+              class="bg-white rounded-xl border border-spLine overflow-hidden shadow-2xs"
+            >
+              <div class="relative h-28 bg-orange-50 overflow-hidden">
+                <img
+                  src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=600&q=75"
+                  alt="Minuman Segar Hemat"
+                  class="w-full h-full object-cover"
+                  loading="lazy"
+                />
+                <span
+                  class="absolute top-2 left-2 px-2 py-0.5 rounded bg-spOrange text-white text-[9px] font-extrabold"
+                  >READY</span
+                >
+              </div>
+              <div class="p-2.5">
+                <h3 class="text-xs font-extrabold text-spInk truncate">
+                  Minuman Segar Hemat
+                </h3>
+                <p class="text-[10px] text-spMuted truncate mt-0.5">
+                  Pendamping makan siang
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- FOOTER -->
+      <footer class="bg-spInk text-neutral-300 text-center px-4 py-4 text-xs">
+        <p>&copy; 2026 MahaMurah. Halaman Informasi Layanan.</p>
+      </footer>
+    </div>
+
+    <script>
+      lucide.createIcons();
+    </script>
+  </body>
+</html>

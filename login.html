@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#ee4d2d" />
+    <title>Masuk — MahaMurah</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              spOrange: "#ee4d2d",
+              spOrangeDark: "#c93518",
+              spCoral: "#ff6633",
+              spSoft: "#fff5f1",
+              spInk: "#222222",
+              spMuted: "#666666",
+              spLine: "#eeeeee",
+            },
+            fontFamily: {
+              sans: ["Plus Jakarta Sans", "sans-serif"],
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      * {
+        -webkit-tap-highlight-color: transparent;
+      }
+      body {
+        background-color: #f2ece9;
+      }
+    </style>
+  </head>
+  <body
+    class="font-sans text-spInk antialiased flex justify-center min-h-screen"
+  >
+    <!-- FRAME MOBILE -->
+    <div
+      class="w-full max-w-[440px] bg-white min-h-screen shadow-2xl border-x border-orange-200/70 flex flex-col"
+    >
+      <!-- HEADER FULL WIDTH -->
+      <header
+        class="sticky top-0 z-30 w-full bg-gradient-to-r from-spOrangeDark via-spOrange to-spCoral text-white shadow-md"
+      >
+        <div class="w-full px-4 py-3 flex items-center justify-between gap-2">
+          <a
+            href="index.html"
+            class="text-base font-extrabold tracking-tight flex items-center gap-2 shrink-0"
+          >
+            <span
+              class="w-8 h-8 rounded-lg bg-white/15 border border-white/25 flex items-center justify-center text-amber-200"
+            >
+              <i data-lucide="shopping-bag" class="w-4 h-4 stroke-[2.4]"></i>
+            </span>
+            <span>Maha<span class="text-amber-200">Murah</span></span>
+          </a>
+        </div>
+      </header>
+
+      <main class="flex-1 px-4 py-6 flex flex-col justify-between space-y-6">
+        <div class="space-y-5">
+          <!-- BANNER RINGKAS LOGIN -->
+          <div
+            class="rounded-2xl bg-spSoft border border-orange-200/80 p-4 flex items-center gap-3"
+          >
+            <div
+              class="w-11 h-11 rounded-xl bg-gradient-to-br from-spOrange to-spCoral text-white flex items-center justify-center shrink-0 shadow-xs"
+            >
+              <i data-lucide="shopping-bag" class="w-5 h-5 stroke-[2.4]"></i>
+            </div>
+            <div>
+              <span
+                class="text-[10px] font-extrabold uppercase tracking-wider text-spOrange"
+                >Portal Pengelola</span
+              >
+              <h1 class="text-base font-extrabold text-spInk leading-snug">
+                Masuk ke Akun MahaMurah
+              </h1>
+              <p class="text-[11px] text-spMuted leading-relaxed">
+                Kelola menu Ready &amp; Pre-Order, stok/kuota, serta status
+                pesanan.
+              </p>
+            </div>
+          </div>
+
+          <!-- KOTAK NOTIFIKASI ERROR / INFO -->
+          <div
+            id="loginAlert"
+            class="hidden p-3 rounded-xl text-xs font-semibold border"
+          ></div>
+
+          <!-- FORM LOGIN -->
+          <form id="loginForm" class="space-y-4">
+            <div>
+              <label
+                for="loginEmail"
+                class="block text-xs font-extrabold text-spInk mb-1.5"
+                >Email Akun</label
+              >
+              <div class="relative">
+                <input
+                  type="email"
+                  id="loginEmail"
+                  required
+                  autocomplete="email"
+                  placeholder="admin@mahamurah.id"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-neutral-300 bg-neutral-50 text-xs font-semibold text-spInk focus:bg-white focus:border-spOrange focus:ring-2 focus:ring-spOrange/20 outline-none transition"
+                />
+              </div>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between mb-1.5">
+                <label
+                  for="loginPassword"
+                  class="block text-xs font-extrabold text-spInk"
+                  >Kata Sandi</label
+                >
+                <span class="text-[10px] font-semibold text-spMuted"
+                  >Min. 6 karakter</span
+                >
+              </div>
+              <div class="relative flex items-center">
+                <input
+                  type="password"
+                  id="loginPassword"
+                  required
+                  autocomplete="current-password"
+                  placeholder="Masukkan kata sandi"
+                  class="w-full px-3.5 py-2.5 pr-10 rounded-xl border border-neutral-300 bg-neutral-50 text-xs font-semibold text-spInk focus:bg-white focus:border-spOrange focus:ring-2 focus:ring-spOrange/20 outline-none transition"
+                />
+                <button
+                  type="button"
+                  id="btnTogglePassword"
+                  aria-label="Tampilkan atau sembunyikan kata sandi"
+                  class="absolute right-2.5 text-spMuted hover:text-spOrange p-1 transition"
+                >
+                  <i data-lucide="eye" id="eyeIcon" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </div>
+
+            <button
+              type="submit"
+              id="btnSubmitLogin"
+              class="w-full py-3 rounded-xl bg-spOrange hover:bg-spOrangeDark text-white text-xs font-extrabold shadow-md shadow-orange-600/20 active:scale-[0.99] transition"
+            >
+              Masuk Sekarang
+            </button>
+          </form>
+
+          <!-- BARIS SEJAJAR: BERANDA & DAFTAR AKUN -->
+          <div
+            class="pt-3 border-t border-spLine flex items-center justify-between text-xs"
+          >
+            <a
+              href="index.html"
+              class="inline-flex items-center gap-1 font-bold text-spMuted hover:text-spOrange transition"
+            >
+              <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+              <span>Kembali</span>
+            </a>
+            <a
+              href="register.html"
+              class="font-extrabold text-spOrange hover:underline"
+              >Daftar Akun</a
+            >
+          </div>
+        </div>
+      </main>
+
+      <!-- FOOTER -->
+      <footer class="bg-spInk text-neutral-300 text-center px-4 py-4 text-xs">
+        <p>&copy; 2026 MahaMurah.</p>
+      </footer>
+    </div>
+
+    <script type="module">
+      import { loginAdmin, redirectIfAdminLoggedIn } from "./js/auth.js";
+
+      lucide.createIcons();
+
+      const form = document.getElementById("loginForm");
+      const emailInput = document.getElementById("loginEmail");
+      const passwordInput = document.getElementById("loginPassword");
+      const btnTogglePwd = document.getElementById("btnTogglePassword");
+      const btnSubmit = document.getElementById("btnSubmitLogin");
+      const alertBox = document.getElementById("loginAlert");
+
+      function showAlert(message, type = "error") {
+        if (!alertBox) return;
+        alertBox.classList.remove(
+          "hidden",
+          "bg-rose-50",
+          "border-rose-200",
+          "text-rose-700",
+          "bg-emerald-50",
+          "border-emerald-200",
+          "text-emerald-700",
+        );
+
+        if (type === "success") {
+          alertBox.classList.add(
+            "bg-emerald-50",
+            "border-emerald-200",
+            "text-emerald-700",
+          );
+        } else {
+          alertBox.classList.add(
+            "bg-rose-50",
+            "border-rose-200",
+            "text-rose-700",
+          );
+        }
+
+        alertBox.textContent = message;
+      }
+
+      function hideAlert() {
+        alertBox?.classList.add("hidden");
+      }
+
+      btnTogglePwd?.addEventListener("click", () => {
+        if (!passwordInput) return;
+        const isPwd = passwordInput.type === "password";
+        passwordInput.type = isPwd ? "text" : "password";
+        const iconEl = document.getElementById("eyeIcon");
+        if (iconEl) {
+          iconEl.setAttribute("data-lucide", isPwd ? "eye-off" : "eye");
+          lucide.createIcons();
+        }
+      });
+
+      // Jika sudah login sebagai admin aktif, arahkan ke dashboard admin
+      await redirectIfAdminLoggedIn({ fromSubfolder: false });
+
+      form?.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        hideAlert();
+
+        const email = emailInput?.value.trim() || "";
+        const password = passwordInput?.value || "";
+
+        if (!email || !password) {
+          showAlert("Email dan kata sandi wajib diisi.");
+          return;
+        }
+
+        if (btnSubmit) {
+          btnSubmit.disabled = true;
+          btnSubmit.textContent = "Memeriksa akun...";
+        }
+
+        try {
+          await loginAdmin(email, password);
+          showAlert("Login berhasil! Mengalihkan ke dashboard...", "success");
+          window.location.replace("./admin/index.html");
+        } catch (err) {
+          showAlert(
+            err?.message || "Gagal masuk. Periksa email dan kata sandi.",
+          );
+          if (btnSubmit) {
+            btnSubmit.disabled = false;
+            btnSubmit.textContent = "Masuk Sekarang";
+          }
+        }
+      });
+    </script>
+  </body>
+</html>

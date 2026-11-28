@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MahaMurah — Cek Koneksi Supabase</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        font-family: "Plus Jakarta Sans", sans-serif;
+        background: #fff8f3;
+        color: #1f1a17;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        margin: 0;
+        padding: 1.5rem;
+      }
+      .card {
+        width: 100%;
+        max-width: 560px;
+        background: #ffffff;
+        border: 1px solid #f2dfd3;
+        border-radius: 1.25rem;
+        padding: 1.75rem;
+        box-shadow: 0 12px 30px rgba(31, 26, 23, 0.08);
+      }
+      h1 {
+        font-size: 1.3rem;
+        font-weight: 800;
+        color: #c2271d;
+        margin-top: 0;
+        margin-bottom: 0.35rem;
+      }
+      p.sub {
+        font-size: 0.85rem;
+        color: #6e5f57;
+        margin-top: 0;
+        margin-bottom: 1.25rem;
+      }
+      .box {
+        background: #fdf3ec;
+        border: 1px solid #f6dfd0;
+        border-radius: 0.85rem;
+        padding: 1rem;
+        font-size: 0.84rem;
+        line-height: 1.65;
+        margin-bottom: 1rem;
+        word-break: break-word;
+      }
+      .ok {
+        color: #157347;
+        font-weight: 700;
+      }
+      .warn {
+        color: #b54708;
+        font-weight: 700;
+      }
+      .err {
+        color: #b42318;
+        font-weight: 700;
+      }
+      ul.tbl-list {
+        margin: 0.5rem 0 0;
+        padding-left: 1.2rem;
+      }
+      button {
+        padding: 0.65rem 1.15rem;
+        border: none;
+        border-radius: 0.65rem;
+        background: #d92d20;
+        color: #fff;
+        font-family: inherit;
+        font-size: 0.85rem;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      button:hover {
+        background: #b42318;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <h1>Uji Koneksi Supabase — MahaMurah</h1>
+      <p class="sub">
+        Memeriksa konfigurasi <code>js/config.js</code>, Auth, dan akses tabel
+        database MahaMurah.
+      </p>
+
+      <div id="hasil-cek" class="box">Menjalankan pengecekan...</div>
+      <button type="button" id="btn-cek-ulang">Cek Ulang Koneksi</button>
+    </div>
+
+    <script type="module">
+      const hasilEl = document.getElementById("hasil-cek");
+      const btnCekUlang = document.getElementById("btn-cek-ulang");
+
+      const DAFTAR_TABEL = [
+        "store_settings",
+        "menu_categories",
+        "menus",
+        "orders",
+        "order_items",
+        "admin_profiles",
+      ];
+
+      async function jalankanCek() {
+        hasilEl.innerHTML = "Memeriksa koneksi ke Supabase...";
+
+        try {
+          const { supabase, SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } =
+            await import("./js/config.js");
+
+          const urlValid =
+            typeof SUPABASE_URL === "string" &&
+            SUPABASE_URL.startsWith("https://") &&
+            SUPABASE_URL.includes(".supabase.co");
+
+          const keyValid =
+            typeof SUPABASE_PUBLISHABLE_KEY === "string" &&
+            SUPABASE_PUBLISHABLE_KEY.trim().length > 15;
+
+          if (!urlValid || !keyValid) {
+            hasilEl.innerHTML = `
+              <div><span class="err">✘ Konfigurasi belum lengkap</span></div>
+              <div>URL saat ini: <code>${SUPABASE_URL || "-"}</code></div>
+              <div style="margin-top:0.5rem;">Pastikan <code>SUPABASE_URL</code> dan <code>SUPABASE_PUBLISHABLE_KEY</code> di <code>js/config.js</code> sudah sesuai.</div>
+            `;
+            return;
+          }
+
+          const { data: sessionData, error: sessionError } =
+            await supabase.auth.getSession();
+
+          const hasilTabel = await Promise.all(
+            DAFTAR_TABEL.map(async (namaTabel) => {
+              const { data, error } = await supabase
+                .from(namaTabel)
+                .select("*")
+                .limit(5);
+
+              if (!error) {
+                const infoJumlah =
+                  namaTabel === "menus" || namaTabel === "menu_categories"
+                    ? ` (${data?.length ?? 0} data terbaca)`
+                    : "";
+                return `<li><span class="ok">✔ ${namaTabel}</span> — dapat diakses${infoJumlah}</li>`;
+              }
+
+              if (
+                error.message.toLowerCase().includes("does not exist") ||
+                error.code === "42P01"
+              ) {
+                return `<li><span class="err">✘ ${namaTabel}</span> — tabel belum dibuat di SQL Editor</li>`;
+              }
+
+              return `<li><span class="warn">! ${namaTabel}</span> — ${error.message}</li>`;
+            }),
+          );
+
+          hasilEl.innerHTML = `
+            <div><span class="ok">✔ URL &amp; Publishable Key valid</span></div>
+            <div>Project URL: <code>${SUPABASE_URL}</code></div>
+            <div>Auth Service: ${
+              sessionError
+                ? `<span class="err">✘ ${sessionError.message}</span>`
+                : `<span class="ok">✔ Aktif</span> (Session: ${
+                    sessionData?.session
+                      ? "Login aktif"
+                      : "Belum login / publik"
+                  })`
+            }</div>
+            <div style="margin-top:0.65rem;"><strong>Status Tabel MahaMurah:</strong></div>
+            <ul class="tbl-list">${hasilTabel.join("")}</ul>
+          `;
+        } catch (err) {
+          hasilEl.innerHTML = `
+            <div><span class="err">✘ Gagal memuat modul Supabase / config.js</span></div>
+            <div style="margin-top:0.4rem;">Detail: <code>${err?.message || err}</code></div>
+            <div style="margin-top:0.4rem;">Pastikan file <code>js/config.js</code> sudah ada dan koneksi internet aktif.</div>
+          `;
+        }
+      }
+
+      btnCekUlang?.addEventListener("click", jalankanCek);
+      jalankanCek();
+    </script>
+  </body>
+</html>
