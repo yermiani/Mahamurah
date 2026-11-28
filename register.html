@@ -73,7 +73,7 @@
 
       <main class="flex-1 px-4 py-6 flex flex-col justify-between space-y-6">
         <div class="space-y-5">
-          <!-- BANNER RINGKAS DAFTAR -->
+          <!-- BANNER RINGKAS DAFTAR USER -->
           <div
             class="rounded-2xl bg-spSoft border border-orange-200/80 p-4 flex items-center gap-3"
           >
@@ -85,14 +85,14 @@
             <div>
               <span
                 class="text-[10px] font-extrabold uppercase tracking-wider text-spOrange"
-                >Registrasi Pengelola</span
+                >Akun Pelanggan</span
               >
               <h1 class="text-base font-extrabold text-spInk leading-snug">
                 Daftar Akun MahaMurah
               </h1>
               <p class="text-[11px] text-spMuted leading-relaxed">
-                Buat akun baru untuk mengelola menu Ready &amp; Pre-Order serta
-                pesanan.
+                Buat akun untuk memesan menu Ready &amp; Pre-Order serta melacak
+                status pesananmu.
               </p>
             </div>
           </div>
@@ -116,7 +116,7 @@
                 id="regFullName"
                 required
                 autocomplete="name"
-                placeholder="Nama pengelola / admin"
+                placeholder="Nama lengkap kamu"
                 class="w-full px-3.5 py-2.5 rounded-xl border border-neutral-300 bg-neutral-50 text-xs font-semibold text-spInk focus:bg-white focus:border-spOrange focus:ring-2 focus:ring-spOrange/20 outline-none transition"
               />
             </div>
@@ -132,7 +132,7 @@
                 id="regEmail"
                 required
                 autocomplete="email"
-                placeholder="nama@mahamurah.id"
+                placeholder="nama@email.com"
                 class="w-full px-3.5 py-2.5 rounded-xl border border-neutral-300 bg-neutral-50 text-xs font-semibold text-spInk focus:bg-white focus:border-spOrange focus:ring-2 focus:ring-spOrange/20 outline-none transition"
               />
             </div>
@@ -223,7 +223,6 @@
 
     <script type="module">
       import { supabase } from "./js/config.js";
-      import { redirectIfAdminLoggedIn } from "./js/auth.js";
 
       lucide.createIcons();
 
@@ -280,7 +279,10 @@
         }
       });
 
-      await redirectIfAdminLoggedIn({ fromSubfolder: false });
+      const { data: sessionData } = await supabase.auth.getSession();
+      if (sessionData?.session?.user) {
+        window.location.replace("./dashboard/dashboard.html");
+      }
 
       form?.addEventListener("submit", async (e) => {
         e.preventDefault();
@@ -326,22 +328,12 @@
             throw new Error(error.message);
           }
 
-          const user = data?.user;
-          if (user && data?.session) {
-            await supabase.from("admin_profiles").upsert(
-              {
-                id: user.id,
-                full_name: fullName,
-                aktif: true,
-              },
-              { onConflict: "id" },
-            );
-
+          if (data?.session) {
             showAlert(
               "Registrasi berhasil! Mengalihkan ke dashboard...",
               "success",
             );
-            window.location.replace("./admin/index.html");
+            window.location.replace("./dashboard/dashboard.html");
             return;
           }
 

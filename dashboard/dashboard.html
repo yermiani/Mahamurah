@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="id" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#ee4d2d" />
+    <title>Dashboard Menu &amp; Pemesanan — MahaMurah</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              spOrange: "#ee4d2d",
+              spOrangeDark: "#c93518",
+              spCoral: "#ff6633",
+              spSoft: "#fff5f1",
+              spInk: "#222222",
+              spMuted: "#666666",
+              spLine: "#eeeeee",
+            },
+            fontFamily: {
+              sans: ["Plus Jakarta Sans", "sans-serif"],
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      * {
+        -webkit-tap-highlight-color: transparent;
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+      *::-webkit-scrollbar {
+        display: none;
+        width: 0;
+        height: 0;
+      }
+      body {
+        background-color: #f2ece9;
+      }
+      .safe-bottom-area {
+        padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 5.5rem);
+      }
+    </style>
+  </head>
+  <body
+    class="font-sans text-spInk antialiased flex justify-center min-h-screen"
+  >
+    <!-- FRAME MOBILE -->
+    <div
+      class="w-full max-w-[440px] bg-[#fafafa] min-h-screen shadow-2xl border-x border-orange-200/70 flex flex-col safe-bottom-area"
+    >
+      <!-- HEADER FULL WIDTH -->
+      <header
+        class="sticky top-0 z-30 w-full bg-gradient-to-r from-spOrangeDark via-spOrange to-spCoral text-white shadow-md"
+      >
+        <div class="w-full px-4 py-3 flex items-center justify-between gap-2">
+          <a
+            href="../index.html"
+            class="text-base font-extrabold tracking-tight flex items-center gap-2 shrink-0"
+          >
+            <span
+              class="w-8 h-8 rounded-lg bg-white/15 border border-white/25 flex items-center justify-center text-amber-200"
+            >
+              <i data-lucide="shopping-bag" class="w-4 h-4 stroke-[2.4]"></i>
+            </span>
+            <div>
+              <span class="block leading-none"
+                >Maha<span class="text-amber-200">Murah</span></span
+              >
+              <span
+                id="storeSloganHeader"
+                class="text-[10px] font-medium text-orange-100 block mt-0.5"
+                >Pesan Ready &amp; PO</span
+              >
+            </div>
+          </a>
+
+          <div class="flex items-center gap-1.5 shrink-0">
+            <span
+              id="storeStatusPill"
+              class="px-2.5 py-1 rounded-full bg-emerald-500/25 border border-emerald-200/40 text-[10px] font-extrabold text-emerald-100"
+              >Buka</span
+            >
+            <button
+              type="button"
+              id="btnOpenCartTop"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white text-spOrange text-xs font-extrabold shadow-xs active:scale-95 transition"
+            >
+              <i data-lucide="shopping-cart" class="w-3.5 h-3.5"></i>
+              <span id="topCartBadge">0</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main class="flex-1 px-4 py-4 space-y-4">
+        <!-- SEARCH & FILTER TIPE ORDER -->
+        <section
+          class="bg-white rounded-2xl p-3.5 border border-spLine shadow-2xs space-y-3"
+        >
+          <div class="relative flex items-center">
+            <i
+              data-lucide="search"
+              class="w-4 h-4 text-spMuted absolute left-3 pointer-events-none"
+            ></i>
+            <input
+              type="text"
+              id="searchMenuInput"
+              placeholder="Cari nasi goreng, ayam krispi, rice bowl..."
+              class="w-full pl-9 pr-3.5 py-2 rounded-xl border border-neutral-200 bg-neutral-50 text-xs font-semibold text-spInk focus:bg-white focus:border-spOrange focus:ring-2 focus:ring-spOrange/20 outline-none transition"
+            />
+          </div>
+
+          <!-- Filter Mode: Semua / Ready / Open PO -->
+          <div class="grid grid-cols-3 gap-1.5 bg-neutral-100 p-1 rounded-xl">
+            <button
+              type="button"
+              data-type-filter="all"
+              class="type-filter-btn py-2 rounded-lg text-[11px] font-extrabold bg-spOrange text-white shadow-2xs transition"
+            >
+              Semua Menu
+            </button>
+            <button
+              type="button"
+              data-type-filter="ready"
+              class="type-filter-btn py-2 rounded-lg text-[11px] font-bold text-spMuted hover:text-spInk transition"
+            >
+              Order Ready
+            </button>
+            <button
+              type="button"
+              data-type-filter="po"
+              class="type-filter-btn py-2 rounded-lg text-[11px] font-bold text-spMuted hover:text-spInk transition"
+            >
+              Open PO
+            </button>
+          </div>
+
+          <!-- Filter Kategori Horizontal -->
+          <div
+            id="categoryPillsContainer"
+            class="flex items-center gap-1.5 overflow-x-auto pt-0.5"
+          >
+            <button
+              type="button"
+              data-cat-filter="all"
+              class="cat-pill-btn px-3 py-1.5 rounded-full text-[11px] font-extrabold bg-spInk text-white shrink-0"
+            >
+              Semua Kategori
+            </button>
+          </div>
+        </section>
+
+        <!-- HEADER DAFTAR MENU -->
+        <section id="katalog" class="space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <span
+                class="text-[10px] font-extrabold uppercase tracking-wider text-spOrange"
+                >Katalog Sajian</span
+              >
+              <h1 class="text-sm font-extrabold text-spInk">
+                Pilih Menu MahaMurah
+              </h1>
+            </div>
+            <span
+              id="menuFilteredBadge"
+              class="px-2.5 py-0.5 rounded-full bg-spSoft border border-orange-200 text-[10px] font-extrabold text-spOrange"
+              >Memuat...</span
+            >
+          </div>
+
+          <!-- LIST MENU -->
+          <div id="menuListContainer" class="space-y-2.5">
+            <div
+              class="bg-white p-5 rounded-2xl border border-spLine text-center text-xs text-spMuted"
+            >
+              Memuat daftar menu dari database...
+            </div>
+          </div>
+        </section>
+
+        <!-- LACAK STATUS PESANAN -->
+        <section id="lacak-pesanan" class="space-y-2.5 pt-1">
+          <div>
+            <span
+              class="text-[10px] font-extrabold uppercase tracking-wider text-spOrange"
+              >Cek Status</span
+            >
+            <h2 class="text-sm font-extrabold text-spInk">
+              Lacak Pesanan Kamu
+            </h2>
+          </div>
+
+          <div
+            class="bg-white p-3.5 rounded-2xl border border-spLine shadow-2xs space-y-3"
+          >
+            <form id="trackOrderForm" class="flex gap-2">
+              <input
+                type="text"
+                id="trackOrderInput"
+                placeholder="Kode order (misal: MM-20261128-0001)"
+                class="flex-1 px-3 py-2 rounded-xl border border-neutral-200 bg-neutral-50 text-xs font-bold uppercase focus:bg-white focus:border-spOrange focus:ring-2 focus:ring-spOrange/20 outline-none"
+              />
+              <button
+                type="submit"
+                class="px-4 py-2 rounded-xl bg-spOrange hover:bg-spOrangeDark text-white text-xs font-extrabold shrink-0 transition"
+              >
+                Lacak
+              </button>
+            </form>
+
+            <div id="trackOrderResult"></div>
+          </div>
+        </section>
+      </main>
+
+      <!-- FOOTER -->
+      <footer
+        class="bg-spInk text-neutral-300 text-center px-4 py-4 text-xs space-y-1"
+      >
+        <p>&copy; 2026 MahaMurah. Makan Enak, Harga Hemat.</p>
+        <p class="flex items-center justify-center gap-3 text-[11px]">
+          <a
+            href="../index.html"
+            class="text-amber-300 hover:underline font-semibold"
+            >Halaman Info</a
+          >
+          <span class="text-neutral-600">•</span>
+          <a
+            href="../login.html"
+            class="text-neutral-400 hover:text-white font-semibold"
+            >Akun / Admin</a
+          >
+        </p>
+      </footer>
+
+      <!-- FLOATING BAR KERANJANG BAWAH -->
+      <div
+        id="floatingCartBar"
+        class="hidden fixed bottom-3 left-1/2 -translate-x-1/2 w-[calc(100%-2rem)] max-w-[408px] z-30"
+      >
+        <button
+          type="button"
+          id="btnOpenCartBottom"
+          class="w-full bg-spInk text-white px-4 py-3.5 rounded-2xl shadow-xl border border-white/10 flex items-center justify-between gap-3 active:scale-[0.99] transition"
+        >
+          <div class="flex items-center gap-2.5">
+            <span
+              id="bottomCartCount"
+              class="w-8 h-8 rounded-xl bg-spOrange text-white text-xs font-extrabold flex items-center justify-center"
+              >0</span
+            >
+            <div class="text-left">
+              <p class="text-xs font-extrabold leading-tight">
+                Lihat Keranjang &amp; Checkout
+              </p>
+              <p
+                id="bottomCartTypeHint"
+                class="text-[10px] text-amber-300 font-semibold"
+              >
+                Siap dipesan
+              </p>
+            </div>
+          </div>
+          <span
+            id="bottomCartTotal"
+            class="text-sm font-extrabold text-amber-300"
+            >Rp 0</span
+          >
+        </button>
+      </div>
+    </div>
+
+    <!-- MODAL KERANJANG & CHECKOUT -->
+    <div
+      id="checkoutModal"
+      class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs items-end sm:items-center justify-center p-0 sm:p-4"
+    >
+      <div
+        class="bg-white w-full max-w-[440px] max-h-[92vh] rounded-t-3xl sm:rounded-3xl shadow-2xl flex flex-col overflow-hidden"
+      >
+        <div
+          class="px-5 py-4 bg-gradient-to-r from-spOrangeDark to-spOrange text-white flex items-center justify-between"
+        >
+          <div>
+            <h3 class="text-sm font-extrabold">Keranjang &amp; Checkout</h3>
+            <p
+              id="checkoutModeSubtitle"
+              class="text-[11px] text-orange-100 mt-0.5"
+            >
+              Lengkapi data pesananmu
+            </p>
+          </div>
+          <button
+            type="button"
+            id="btnCloseCheckoutModal"
+            class="w-8 h-8 rounded-full bg-white/15 flex items-center justify-center text-white"
+          >
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <div class="p-4 overflow-y-auto space-y-4 flex-1">
+          <!-- Daftar Item di Keranjang -->
+          <div id="cartItemsList" class="space-y-2"></div>
+
+          <!-- Form Data Pembeli -->
+          <form id="checkoutForm" class="space-y-3 border-t border-spLine pt-3">
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-[11px] font-extrabold text-spInk mb-1"
+                  >Nama Pembeli *</label
+                >
+                <input
+                  type="text"
+                  id="buyerName"
+                  required
+                  placeholder="Nama kamu"
+                  class="w-full px-3 py-2 rounded-xl border border-neutral-300 bg-neutral-50 text-xs font-semibold focus:bg-white focus:border-spOrange outline-none"
+                />
+              </div>
+              <div>
+                <label class="block text-[11px] font-extrabold text-spInk mb-1"
+                  >No. WhatsApp *</label
+                >
+                <input
+                  type="tel"
+                  id="buyerWa"
+                  required
+                  placeholder="08xxxxxxxxxx"
+                  class="w-full px-3 py-2 rounded-xl border border-neutral-300 bg-neutral-50 text-xs font-semibold focus:bg-white focus:border-spOrange outline-none"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-[11px] font-extrabold text-spInk mb-1"
+                >Metode Pengambilan *</label
+              >
+              <select
+                id="deliveryMethod"
+                class="w-full px-3 py-2 rounded-xl border border-neutral-300 bg-neutral-50 text-xs font-bold focus:bg-white focus:border-spOrange outline-none"
+              >
+                <option value="delivery">Antar ke Lokasi (Delivery)</option>
+                <option value="pickup">Ambil Sendiri (Pick-up)</option>
+              </select>
+            </div>
+
+            <div id="deliveryAddressGroup">
+              <label class="block text-[11px] font-extrabold text-spInk mb-1"
+                >Alamat / Titik Antar *</label
+              >
+              <textarea
+                id="deliveryAddress"
+                rows="2"
+                placeholder="Contoh: Gerbang Utama Kampus / Kost Melati Kamar 4"
+                class="w-full px-3 py-2 rounded-xl border border-neutral-300 bg-neutral-50 text-xs font-medium focus:bg-white focus:border-spOrange outline-none"
+              ></textarea>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-[11px] font-extrabold text-spInk mb-1"
+                  >Jadwal Antar / Ambil</label
+                >
+                <input
+                  type="text"
+                  id="deliverySchedule"
+                  value="Langsung Sekarang"
+                  class="w-full px-3 py-2 rounded-xl border border-neutral-300 bg-neutral-50 text-xs font-semibold focus:bg-white focus:border-spOrange outline-none"
+                />
+              </div>
+              <div>
+                <label class="block text-[11px] font-extrabold text-spInk mb-1"
+                  >Metode Pembayaran</label
+                >
+                <select
+                  id="paymentMethod"
+                  class="w-full px-3 py-2 rounded-xl border border-neutral-300 bg-neutral-50 text-xs font-bold focus:bg-white focus:border-spOrange outline-none"
+                >
+                  <option value="cod">COD / Bayar Tunai</option>
+                  <option value="qris">QRIS</option>
+                  <option value="transfer">Transfer Bank</option>
+                </select>
+              </div>
+            </div>
+
+            <div
+              id="paymentInstructionBox"
+              class="hidden p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-[11px] text-amber-900 font-medium"
+            ></div>
+
+            <div>
+              <label class="block text-[11px] font-extrabold text-spInk mb-1"
+                >Catatan Tambahan (Opsional)</label
+              >
+              <input
+                type="text"
+                id="buyerNotes"
+                placeholder="Misal: Sambal dipisah, tidak pedas"
+                class="w-full px-3 py-2 rounded-xl border border-neutral-300 bg-neutral-50 text-xs font-medium focus:bg-white focus:border-spOrange outline-none"
+              />
+            </div>
+
+            <!-- Rincian Harga -->
+            <div
+              class="p-3 rounded-2xl bg-spSoft border border-orange-200/80 space-y-1 text-xs"
+            >
+              <div class="flex justify-between text-spMuted">
+                <span>Subtotal Menu</span>
+                <span id="summarySubtotal" class="font-bold text-spInk"
+                  >Rp 0</span
+                >
+              </div>
+              <div class="flex justify-between text-spMuted">
+                <span>Biaya Antar</span>
+                <span id="summaryOngkir" class="font-bold text-spInk"
+                  >Rp 0</span
+                >
+              </div>
+              <div
+                class="flex justify-between text-sm font-extrabold text-spOrange pt-1.5 border-t border-orange-200"
+              >
+                <span>Total Bayar</span>
+                <span id="summaryGrandTotal">Rp 0</span>
+              </div>
+            </div>
+
+            <button
+              type="submit"
+              id="btnSubmitOrder"
+              class="w-full py-3 rounded-xl bg-spOrange hover:bg-spOrangeDark text-white text-xs font-extrabold shadow-md transition"
+            >
+              Buat Pesanan Sekarang
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL PESANAN BERHASIL -->
+    <div
+      id="orderSuccessModal"
+      class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs items-center justify-center p-4"
+    >
+      <div
+        class="bg-white w-full max-w-sm rounded-3xl p-6 text-center space-y-3 shadow-2xl"
+      >
+        <div
+          class="w-14 h-14 rounded-2xl bg-emerald-100 text-emerald-700 mx-auto flex items-center justify-center"
+        >
+          <i data-lucide="check-circle-2" class="w-8 h-8"></i>
+        </div>
+        <h3 class="text-base font-extrabold text-spInk">
+          Pesanan Berhasil Dibuat!
+        </h3>
+        <p class="text-xs text-spMuted">
+          Simpan kode pesanan di bawah ini untuk melacak status makananmu:
+        </p>
+        <div
+          class="p-3 rounded-2xl bg-spSoft border border-orange-200 font-extrabold text-base text-spOrange tracking-wide"
+          id="createdOrderCode"
+        >
+          MM-00000000-0000
+        </div>
+        <div class="flex gap-2 pt-2">
+          <a
+            id="btnWaConfirmLink"
+            href="#"
+            target="_blank"
+            rel="noopener"
+            class="flex-1 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold"
+          >
+            Konfirmasi WA
+          </a>
+          <button
+            type="button"
+            id="btnCloseSuccessModal"
+            class="flex-1 py-2.5 rounded-xl bg-spInk text-white text-xs font-extrabold"
+          >
+            Lacak Order
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script type="module">
+      import { initDashboard } from "../js/dashboard.js";
+      lucide.createIcons();
+      await initDashboard();
+    </script>
+  </body>
+</html>

@@ -73,7 +73,7 @@
 
       <main class="flex-1 px-4 py-6 flex flex-col justify-between space-y-6">
         <div class="space-y-5">
-          <!-- BANNER RINGKAS LOGIN -->
+          <!-- BANNER RINGKAS LOGIN USER -->
           <div
             class="rounded-2xl bg-spSoft border border-orange-200/80 p-4 flex items-center gap-3"
           >
@@ -85,14 +85,14 @@
             <div>
               <span
                 class="text-[10px] font-extrabold uppercase tracking-wider text-spOrange"
-                >Portal Pengelola</span
+                >Akun Pelanggan</span
               >
               <h1 class="text-base font-extrabold text-spInk leading-snug">
-                Masuk ke Akun MahaMurah
+                Masuk ke MahaMurah
               </h1>
               <p class="text-[11px] text-spMuted leading-relaxed">
-                Kelola menu Ready &amp; Pre-Order, stok/kuota, serta status
-                pesanan.
+                Masuk untuk memesan menu Ready &amp; Pre-Order serta melacak
+                pesananmu.
               </p>
             </div>
           </div>
@@ -103,7 +103,7 @@
             class="hidden p-3 rounded-xl text-xs font-semibold border"
           ></div>
 
-          <!-- FORM LOGIN -->
+          <!-- FORM LOGIN USER -->
           <form id="loginForm" class="space-y-4">
             <div>
               <label
@@ -117,7 +117,7 @@
                   id="loginEmail"
                   required
                   autocomplete="email"
-                  placeholder="admin@mahamurah.id"
+                  placeholder="nama@email.com"
                   class="w-full px-3.5 py-2.5 rounded-xl border border-neutral-300 bg-neutral-50 text-xs font-semibold text-spInk focus:bg-white focus:border-spOrange focus:ring-2 focus:ring-spOrange/20 outline-none transition"
                 />
               </div>
@@ -172,7 +172,7 @@
               class="inline-flex items-center gap-1 font-bold text-spMuted hover:text-spOrange transition"
             >
               <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
-              <span>Kembali</span>
+              <span>Beranda</span>
             </a>
             <a
               href="register.html"
@@ -190,7 +190,7 @@
     </div>
 
     <script type="module">
-      import { loginAdmin, redirectIfAdminLoggedIn } from "./js/auth.js";
+      import { supabase } from "./js/config.js";
 
       lucide.createIcons();
 
@@ -245,8 +245,11 @@
         }
       });
 
-      // Jika sudah login sebagai admin aktif, arahkan ke dashboard admin
-      await redirectIfAdminLoggedIn({ fromSubfolder: false });
+      // Jika user sudah login, langsung arahkan ke dashboard user
+      const { data: sessionData } = await supabase.auth.getSession();
+      if (sessionData?.session?.user) {
+        window.location.replace("./dashboard/dashboard.html");
+      }
 
       form?.addEventListener("submit", async (e) => {
         e.preventDefault();
@@ -266,9 +269,17 @@
         }
 
         try {
-          await loginAdmin(email, password);
+          const { error } = await supabase.auth.signInWithPassword({
+            email,
+            password,
+          });
+
+          if (error) {
+            throw new Error(error.message);
+          }
+
           showAlert("Login berhasil! Mengalihkan ke dashboard...", "success");
-          window.location.replace("./admin/index.html");
+          window.location.replace("./dashboard/dashboard.html");
         } catch (err) {
           showAlert(
             err?.message || "Gagal masuk. Periksa email dan kata sandi.",
